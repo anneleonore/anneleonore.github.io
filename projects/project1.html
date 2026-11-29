@@ -168,7 +168,7 @@ ul.task-list li input[type="checkbox"] {
 <!-- margin-sidebar -->
 <!-- main -->
 
-<div class="bslib-grid-item html-fill-item bslib-grid" data-layout="flow" style="display: grid; grid-template-rows: 180px 650px 450px 400px 100px; grid-auto-columns: minmax(0, 1fr);">
+<div class="bslib-grid-item html-fill-item bslib-grid" data-layout="flow" style="display: grid; grid-template-rows: 180px 650px 650px 400px 100px; grid-auto-columns: minmax(0, 1fr);">
 <div class="bslib-grid" style="display: grid; grid-template-columns: minmax(3em, 1fr) minmax(3em, 1fr) minmax(3em, 1fr) minmax(3em, 1fr);
 grid-auto-rows: minmax(0, 1fr);">
 <div class="card valuebox cell bslib-card html-fill-container bslib-value-box showcase-left-center" data-bslib-card-init="" data-require-bs-caller="card()" style=" background: #9A36B2;">
@@ -1356,7 +1356,7 @@ Quiz on the Results
     </span>
 </bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
 </div>
-<div class="bslib-grid" style="display: grid; grid-template-columns: minmax(3em, 10fr) minmax(3em, 80fr) minmax(3em, 10fr);
+<div class="bslib-grid" style="display: grid; grid-template-columns: minmax(3em, 20fr) minmax(3em, 60fr) minmax(3em, 20fr);
 grid-auto-rows: minmax(0, 1fr);">
 <div class="card spacer bslib-card html-fill-container" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
 
@@ -1369,37 +1369,21 @@ grid-auto-rows: minmax(0, 1fr);">
 <div class="card-header"><div class="card-title"><span style="display: inline">
 Feedback checker
 </span></div></div>
-<div class="card-body html-fill-item html-fill-container">
+<div class="card-body html-fill-item html-fill-container" style="padding: 0px;">
 <div class="include-wrap html-fill-item html-fill-container">
 <!--
-  Feedback Checker PREVIEW, included in project1.qmd.
-  Static placeholder for the future Streamlit app; nothing is analysed yet.
-  Replace this include with the app's iframe once the app is live.
+  Feedback Checker, included in project1.qmd.
+  Embeds the live Streamlit app (sentiment + elaboration).
+  Replace APP-URL with the app's address from Streamlit Community Cloud.
 -->
-<div class="fbc html-fill-item html-fill-container">
-
-  <p class="fbc-title">Feedback Checker</p>
-  <p class="fbc-sub">Type a sentence of feedback and see how agentic or communal it sounds.</p>
-
-  <label class="fbc-label" for="fbc-input">Your feedback</label>
-  <textarea id="fbc-input" class="fbc-input" rows="3" disabled="">She should be more confident when presenting to clients.</textarea>
-  <button class="fbc-button" type="button" disabled="">Analyse</button>
+<div class="fbc-embed html-fill-item html-fill-container">
+  <iframe src="https://noor-portfolio-feedback-checker.streamlit.app/?embed=true" title="Feedback Checker" loading="lazy" allow="clipboard-write">
+  </iframe>
 </div>
 
 <style>
-  .fbc { font-size: 0.95rem; color: #31333F; }
-  .fbc * { box-sizing: border-box; }
-  .fbc-title { font-size: 1.4rem; font-weight: 700; margin: 0 0 0.25rem 0; }
-  .fbc-sub { color: #6c757d; margin-bottom: 1rem; }
-  .fbc-label { display: block; font-size: 0.85rem; margin-bottom: 0.3rem; }
-  .fbc-input {
-    width: 100%; padding: 0.6rem; border: 1px solid #D6D6D9; border-radius: 6px;
-    background: #F0F2F6; color: #31333F; font-family: inherit; font-size: 0.95rem; resize: none;
-  }
-  .fbc-button {
-    margin-top: 0.6rem; padding: 0.45rem 1rem; border: 1px solid #9A36B2; border-radius: 6px;
-    background: white; color: #9A36B2; font-weight: 600; cursor: not-allowed;
-  }
+  .fbc-embed iframe { width: 100%; height: 650px; border: none; }
+  .fbc-embed-note { color: #6c757d; font-size: 0.8rem; margin: 0.25rem 0 0 0; }
 </style>
 </div>
 </div>
