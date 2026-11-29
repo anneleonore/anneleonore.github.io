@@ -59,20 +59,19 @@ dict(icon="cpu", color="#9A36B2", value="Tech (49%)")
 ::: {.card .spacer width="10%"}
 :::
 
-## Checker {height=450px}
+## Checker {height=650px}
 
-::: {.card .spacer width="10%"}
+::: {.card .spacer width="20%"}
 :::
 
-::: {.card title="Feedback checker" width="80%"}
+::: {.card title="Feedback checker" width="60%" padding="0px"}
 ::: {.include-wrap}
 {{< include _checker.qmd >}}
 :::
 :::
 
-::: {.card .spacer width="10%"}
+::: {.card .spacer width="20%"}
 :::
-
 ## About {height=400px}
 
 ::: {.card .spacer width="25%"}
