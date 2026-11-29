@@ -2,7 +2,7 @@
 
 ::: {.fbr-step}
 ::: {.fbr-title}
-Feedback to men: more positive on getting ahead, more negative on getting along
+Feedback to men: More positive on getting ahead, more negative on getting along
 :::
 
 ```{=html}
@@ -304,26 +304,106 @@ Women get kind words, but not always a high score
 
     <div class="fbm-panel">
       <p class="fbm-step-title">Step 5 · Add the performance ratings</p>
-      <p class="fbm-text">Besides the written feedback, managers can give a performance rating from 1 to 4. About 19,000 entries have both.</p>
-      <div class="fbm-scores" style="justify-content: center; margin: 0.6rem 0 0.9rem;">
-        <span class="fbm-score">1 · lowest</span><span class="fbm-score">2</span><span class="fbm-score">3</span><span class="fbm-score">4 · highest</span>
+      <p class="fbm-text">For ≈19,000 entries, there is also a numerical rating available. This is a standardised rating on a four-point scale:</p>
+      <div class="fbm-scale">
+        <div class="fbm-scale-step fbm-scale-1 fbm-result">
+          <span class="fbm-scale-n">1</span>
+          <span class="fbm-scale-label">Needs development</span>
+          <span class="fbm-scale-share">9%</span>
+        </div>
+        <div class="fbm-scale-step fbm-scale-2 fbm-result">
+          <span class="fbm-scale-n">2</span>
+          <span class="fbm-scale-label">Consistently meets expectations</span>
+          <span class="fbm-scale-share">51%</span>
+        </div>
+        <div class="fbm-scale-step fbm-scale-3 fbm-result">
+          <span class="fbm-scale-n">3</span>
+          <span class="fbm-scale-label">Often exceeds expectations</span>
+          <span class="fbm-scale-share">34%</span>
+        </div>
+        <div class="fbm-scale-step fbm-scale-4 fbm-result">
+          <span class="fbm-scale-n">4</span>
+          <span class="fbm-scale-label">Sets a new standard</span>
+          <span class="fbm-scale-share">6%</span>
+        </div>
       </div>
-      <p class="fbm-text">This shows whether more positive feedback goes together with a higher rating.</p>
+      <p class="fbm-note">Percentages show how often each rating is given.</p>
+      <p class="fbm-text">For these entries, we compare the sentiment score with the rating.</p>
     </div>
 
     <div class="fbm-panel">
       <p class="fbm-step-title">Step 6 · Result</p>
-      <div class="fbm-example fbm-result">
-        <span class="fbm-label">1 · Sentiment</span>
-        Feedback to women is slightly more positive than feedback to men.<br>
-        <strong>Sentiment score:</strong> lower for men (β = −0.10, 95% CI [−0.12, −0.07])
+      <div class="lo-list">
+
+        <div class="lo-item fbm-result">
+          <span class="lo-rank">1</span>
+          <div class="lo-body">
+            <span class="lo-word">Feedback to women is slightly more positive</span>
+          </div>
+        </div>
+
+        <div class="lo-item">
+          <span class="lo-rank">2</span>
+          <div class="lo-body">
+            <span class="lo-word">Higher ratings go with more positive feedback, but the trend is flatter for women</span>
+            <div class="fbm-chart" style="max-width: 340px;">
+              <svg viewBox="0 12 400 200" role="img" aria-label="Average sentiment of written feedback at each performance rating, for women and men, with the rise of each trend line">
+                <line class="fbm-gridline" x1="60" x2="340" y1="20"  y2="20"/>
+                <line class="fbm-gridline" x1="60" x2="340" y1="50"  y2="50"/>
+                <line class="fbm-gridline" x1="60" x2="340" y1="80"  y2="80"/>
+                <line class="fbm-gridline" x1="60" x2="340" y1="110" y2="110"/>
+                <line class="fbm-gridline" x1="60" x2="340" y1="140" y2="140"/>
+                <line class="fbm-axisline" x1="60" x2="340" y1="170" y2="170"/>
+
+                <text class="fbm-tick" x="52" y="23"  text-anchor="end">0.50</text>
+                <text class="fbm-tick" x="52" y="53"  text-anchor="end">0.45</text>
+                <text class="fbm-tick" x="52" y="83"  text-anchor="end">0.40</text>
+                <text class="fbm-tick" x="52" y="113" text-anchor="end">0.35</text>
+                <text class="fbm-tick" x="52" y="143" text-anchor="end">0.30</text>
+                <text class="fbm-tick" x="52" y="173" text-anchor="end">0.25</text>
+
+                <text class="fbm-tick" x="80"  y="186" text-anchor="middle">1</text>
+                <text class="fbm-tick" x="160" y="186" text-anchor="middle">2</text>
+                <text class="fbm-tick" x="240" y="186" text-anchor="middle">3</text>
+                <text class="fbm-tick" x="320" y="186" text-anchor="middle">4</text>
+
+                <text class="fbm-axis-title" x="200" y="207" text-anchor="middle">Performance rating</text>
+                <text class="fbm-axis-title" transform="translate(12,95) rotate(-90)" text-anchor="middle">Sentiment</text>
+
+                <!-- Level of each trend line at rating 1 (dashed) -->
+                <line class="fbm-guide-m" x1="80" y1="119.3" x2="331" y2="119.3"/>
+                <line class="fbm-guide-w" x1="80" y1="83.8"  x2="326" y2="83.8"/>
+
+                <!-- Trend lines -->
+                <line class="fbm-line-m" x1="80" y1="119.3" x2="320" y2="53.0"/>
+                <line class="fbm-line-w" x1="80" y1="83.8"  x2="320" y2="41.9"/>
+
+                <!-- Averages per rating (value shows on hover) -->
+                <g class="fbm-pt"><circle class="fbm-hit" cx="80"  cy="156.2" r="9"/><circle class="fbm-dot-m" cx="80"  cy="156.2" r="3.5"/><text class="fbm-pt-val fbm-val-m" x="80"  y="147.2" text-anchor="middle">0.27</text></g>
+                <g class="fbm-pt"><circle class="fbm-hit" cx="160" cy="87.2"  r="9"/><circle class="fbm-dot-m" cx="160" cy="87.2"  r="3.5"/><text class="fbm-pt-val fbm-val-m" x="160" y="102.2" text-anchor="middle">0.39</text></g>
+                <g class="fbm-pt"><circle class="fbm-hit" cx="240" cy="76.4"  r="9"/><circle class="fbm-dot-m" cx="240" cy="76.4"  r="3.5"/><text class="fbm-pt-val fbm-val-m" x="240" y="91.4"  text-anchor="middle">0.41</text></g>
+                <g class="fbm-pt"><circle class="fbm-hit" cx="320" cy="77.0"  r="9"/><circle class="fbm-dot-m" cx="320" cy="77.0"  r="3.5"/><text class="fbm-pt-val fbm-val-m" x="320" y="92.0"  text-anchor="middle">0.41</text></g>
+                <g class="fbm-pt"><circle class="fbm-hit" cx="80"  cy="111.2" r="9"/><circle class="fbm-dot-w" cx="80"  cy="111.2" r="3.5"/><text class="fbm-pt-val fbm-val-w" x="80"  y="102.2" text-anchor="middle">0.35</text></g>
+                <g class="fbm-pt"><circle class="fbm-hit" cx="160" cy="62.0"  r="9"/><circle class="fbm-dot-w" cx="160" cy="62.0"  r="3.5"/><text class="fbm-pt-val fbm-val-w" x="160" y="53.0"  text-anchor="middle">0.43</text></g>
+                <g class="fbm-pt"><circle class="fbm-hit" cx="240" cy="59.6"  r="9"/><circle class="fbm-dot-w" cx="240" cy="59.6"  r="3.5"/><text class="fbm-pt-val fbm-val-w" x="240" y="50.6"  text-anchor="middle">0.43</text></g>
+                <g class="fbm-pt"><circle class="fbm-hit" cx="320" cy="48.2"  r="9"/><circle class="fbm-dot-w" cx="320" cy="48.2"  r="3.5"/><text class="fbm-pt-val fbm-val-w" x="320" y="39.2"  text-anchor="middle">0.45</text></g>
+
+                <!-- Rise from rating 1 to 4 -->
+                <line class="fbm-rise-w" x1="326" y1="83.8"  x2="326" y2="41.9"/>
+                <line class="fbm-rise-m" x1="331" y1="119.3" x2="331" y2="53.0"/>
+
+                <text class="fbm-end fbm-end-w" x="338" y="65">Women +0.07</text>
+                <text class="fbm-end fbm-end-m" x="338" y="89">Men +0.11</text>
+              </svg>
+            </div>
+            <div class="fbm-key">
+              <span><i class="fbm-key-dot"></i>Dots: average sentiment of the written feedback at each rating</span>
+              <span><i class="fbm-key-line"></i>Lines: the trend across ratings</span>
+            </div>
+          </div>
+        </div>
+
       </div>
-      <div class="fbm-example fbm-result">
-        <span class="fbm-label">2 · Sentiment and rating</span>
-        For both women and men, more positive feedback goes with a higher rating, but the link is weaker for women.<br>
-        <strong>Link with rating:</strong> stronger for men (β = 0.03, 95% CI [0.01, 0.06])
-      </div>
-      <p class="fbm-text">Both differences are small.</p>
     </div>
 
   </div>
@@ -341,7 +421,7 @@ Women get kind words, but not always a high score
 
 ::: {.fbr-step}
 ::: {.fbr-title}
-Female managers write longer and warmer feedback, especially at first
+Female managers write longer, more complex, and more caring feedback
 :::
 
 ```{=html}
@@ -349,44 +429,147 @@ Female managers write longer and warmer feedback, especially at first
   <div class="fbm-panels">
 
     <div class="fbm-panel">
-      <p class="fbm-step-title">Step 1 · Compare the writers</p>
-      <p class="fbm-text">Here the focus is on <strong>who writes</strong> the feedback: female or male managers. The analysis takes the employee's gender into account, so the two effects are not mixed up.</p>
-    </div>
-
-    <div class="fbm-panel">
-      <p class="fbm-step-title">Step 2 · Measure the length</p>
-      <p class="fbm-text">A language-processing tool (spaCy) counts the words in each piece of feedback, and the average length is compared between female and male managers.</p>
-    </div>
-
-    <div class="fbm-panel">
-      <p class="fbm-step-title">Step 3 · Measure the warmth</p>
-      <p class="fbm-text">Two language models read every sentence:</p>
-      <ul class="fbm-list">
-        <li><strong>Sentiment</strong> (RoBERTa): how positive or negative the feedback is</li>
-        <li><strong>Emotions</strong> (GoEmotions): which of 28 emotions it expresses, such as caring or admiration</li>
-      </ul>
-      <div class="fbm-example">
-        "I want to support you as you grow into this role." <span class="fbm-arrow">→</span> positive · caring
+      <p class="fbm-step-title">Step 1 · Compare female and male managers</p>
+      <p class="fbm-text">Here we look at the gender of the managers writing the feedback. We examined various aspects of their feedback; the next steps show a selection.</p>
+      <div class="fbm-scale" style="grid-template-columns: repeat(2, 1fr); max-width: 340px;">
+        <div class="fbm-scale-step fbm-scale-4 fbm-result">
+          <span class="fbm-scale-n">2,234</span>
+          <span class="fbm-scale-label">female managers</span>
+          <span class="fbm-scale-share">10,298 feedback entries</span>
+        </div>
+        <div class="fbm-scale-step fbm-scale-2 fbm-result">
+          <span class="fbm-scale-n">4,405</span>
+          <span class="fbm-scale-label">male managers</span>
+          <span class="fbm-scale-share">24,981 feedback entries</span>
+        </div>
       </div>
-      <p class="fbm-note">Example sentence, not from the data.</p>
     </div>
 
     <div class="fbm-panel">
-      <p class="fbm-step-title">Step 4 · Follow the same pairs over time</p>
-      <p class="fbm-text">For about 2,200 manager–employee pairs, feedback was available for three review cycles in a row. Following these pairs shows whether the differences between female and male managers stay the same, grow or fade over time.</p>
+      <p class="fbm-step-title">Step 2 · Elaboration</p>
+      <p class="fbm-text">We used a language-processing tool (spaCy) to count the <strong>words</strong> in each feedback entry and the average number of <strong>words per sentence</strong>.</p>
+      <div class="fbm-sent">
+        <div class="fbm-example">
+          <span class="fbm-label">Example 1</span>
+          "She should share updates more often."
+        </div>
+        <div class="fbm-scores">
+          <span class="fbm-score">6 words</span><span class="fbm-score">6 per sentence</span>
+        </div>
+        <div class="fbm-example">
+          <span class="fbm-label">Example 2</span>
+          "She should share updates with the team more often, especially when deadlines are close. Regular updates help her colleagues plan their work."
+        </div>
+        <div class="fbm-scores">
+          <span class="fbm-score">22 words</span><span class="fbm-score">11 per sentence</span>
+        </div>
+      </div>
     </div>
 
     <div class="fbm-panel">
-      <p class="fbm-step-title">Step 5 · Result</p>
-      <div class="placeholder-chart">Chart: feedback length and positivity across three review cycles, by manager gender</div>
+      <p class="fbm-step-title">Step 3 · Complexity</p>
+      <p class="fbm-text">We also counted <strong>subordinate clauses</strong> (parts of a sentence that cannot stand on their own). More subordinate clauses indicate more complex sentences.</p>
+      <div class="fbm-sent">
+        <div class="fbm-example">
+          <span class="fbm-label">Example 1</span>
+          "She should share updates more often, <mark data-type="Clause of reason">because the team relies on her input</mark>."
+        </div>
+        <div class="fbm-scores">
+          <span class="fbm-score">1 subordinate clause</span>
+        </div>
+        <div class="fbm-example">
+          <span class="fbm-label">Example 2</span>
+          "<mark data-type="Clause of time">When deadlines are close</mark>, she should share updates more often, <mark data-type="Clause of reason">because her colleagues rely on her input</mark>, <mark data-type="Relative clause">which they value highly</mark>."
+        </div>
+        <div class="fbm-scores">
+          <span class="fbm-score">3 subordinate clauses</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="fbm-panel">
+      <p class="fbm-step-title">Step 4 · Hedging</p>
+      <p class="fbm-text"><strong>Hedges</strong> are words that make feedback less certain, such as "maybe" or "I think". A language model (<a href="https://huggingface.co/jeniakim/hedgehog" target="_blank"><strong>HedgeHog</strong></a>) finds hedges in each entry.</p>
+      <div class="fbm-sent">
+        <div class="fbm-example">
+          <span class="fbm-label">Example 1</span>
+          "I <mark data-type="Belief">think</mark> she <mark data-type="Condition">could</mark> <mark data-type="Possibility">perhaps</mark> take on more responsibility <mark data-type="Condition">if</mark> her workload allows it."
+        </div>
+        <div class="fbm-scores">
+          <span class="fbm-score">hedging</span>
+        </div>
+        <div class="fbm-example">
+          <span class="fbm-label">Example 2</span>
+          "She delivered the client project on time and within budget."
+        </div>
+        <div class="fbm-scores">
+          <span class="fbm-score">no hedging</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="fbm-panel">
+      <p class="fbm-step-title">Step 5 · Emotions</p>
+      <p class="fbm-text">Another language model (<a href="https://huggingface.co/SamLowe/roberta-base-go_emotions" target="_blank"><strong>GoEmotions</strong></a>) gives each sentence a score from 0 to 1 for each of 28 <strong>emotions</strong>. A sentence can express several emotions; we count an emotion when its score is above 0.5.</p>
+      <div class="fbm-sent">
+        <div class="fbm-example">
+          <span class="fbm-label">Example 1</span>
+          "The team loves you, and I will support you as you grow into this new role."
+        </div>
+        <div class="fbm-scores">
+          <span class="fbm-score">love</span><span class="fbm-score">caring</span>
+        </div>
+        <div class="fbm-example">
+          <span class="fbm-label">Example 2</span>
+          "Take care of yourself as you grow into this role."
+        </div>
+        <div class="fbm-scores">
+          <span class="fbm-score">caring</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="fbm-panel">
+      <p class="fbm-step-title">Step 6 · Result</p>
+      <div class="lo-list lo-tall">
+
+        <div class="lo-item fbm-result">
+          <span class="lo-rank">1</span>
+          <div class="lo-body">
+            <span class="lo-word">Female managers write longer feedback</span>
+          </div>
+        </div>
+
+        <div class="lo-item fbm-result">
+          <span class="lo-rank">2</span>
+          <div class="lo-body">
+            <span class="lo-word">Female managers write more complex sentences</span>
+          </div>
+        </div>
+
+        <div class="lo-item fbm-result">
+          <span class="lo-rank">3</span>
+          <div class="lo-body">
+            <span class="lo-word">Female managers hedge more, but only with female employees</span>
+          </div>
+        </div>
+
+        <div class="lo-item fbm-result">
+          <span class="lo-rank">4</span>
+          <div class="lo-body">
+            <span class="lo-word">Female managers more often express caring and love</span>
+          </div>
+        </div>
+
+      </div>
     </div>
 
   </div>
 
   <div class="fbm-slider">
-    <input type="range" min="1" max="5" step="1" value="1" aria-label="Method step">
+    <input type="range" min="1" max="6" step="1" value="1" aria-label="Method step">
     <div class="fbm-labels">
-      <span>Writers</span><span>Length</span><span>Warmth</span><span>Over time</span><span>Result</span>
+      <span>Managers</span><span>Length</span><span>Complexity</span><span>Hedging</span><span>Emotions</span><span>Result</span>
     </div>
   </div>
 </div>
