@@ -1,24 +1,24 @@
 /* =========================================================
    RESULTS STEP-THROUGH (project1.qmd, Results card)
    One finding at a time, with Previous / Next and dots.
+   The dashboard makes every block a flex container, so
+   several layouts are set with !important.
    ========================================================= */
 
+/* ---------- Findings: counter, title, navigation ---------- */
 .fbr { display: flex; flex-direction: column; height: 100%; }
 
 .fbr-counter {
   font-size: 0.85rem; font-weight: 600; color: #9A36B2;
   text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.25rem;
 }
-
 .fbr-title { font-size: 1.2rem; font-weight: 700; color: #343A40; margin-bottom: 0.75rem; }
-
 .fbr-step { flex: 1; }
 
 .fbr-nav {
   display: flex; align-items: center; justify-content: space-between;
   margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid #E6E6EA;
 }
-
 .fbr-btn {
   font-size: 0.85rem; font-weight: 500; padding: 0.35rem 0.9rem;
   border: 1px solid #DFC9EA; border-radius: 999px; background: white; color: #3F2A7A; cursor: pointer;
@@ -33,30 +33,7 @@
 }
 .fbr-dot.active { background: #9A36B2; }
 
-/* ---------- Trait grid in Finding 1 ----------
-   2 x 2 with a cross between the quadrants.
-   The dashboard makes every block a flex container, so the layout is set with !important. */
-.fbr-grid {
-  display: grid !important;
-  grid-template-columns: auto 1fr 1fr;
-  max-width: 420px;
-  margin: 0.25rem auto 1rem auto;
-  font-size: 0.8rem;
-}
-.fbr-grid > div { display: block !important; min-height: 0; }
-.fbr-grid-head {
-  text-align: center; font-weight: 600; color: #3F2A7A; padding-bottom: 0.3rem;
-}
-.fbr-grid-side {
-  align-self: center; text-align: right;
-  padding-right: 0.6rem; font-weight: 600; color: #3F2A7A;
-}
-.fbr-cell { text-align: center; line-height: 1.5; padding: 0.4rem 0.5rem; color: #495057; }
-.fbr-cell-tl { border-right: 1px solid #CED4DA; border-bottom: 1px solid #CED4DA; }
-.fbr-cell-tr { border-bottom: 1px solid #CED4DA; }
-.fbr-cell-bl { border-right: 1px solid #CED4DA; }
-
-/* ---------- Method slider (all findings) ---------- */
+/* ---------- Method steps: panels and text (all findings) ---------- */
 .fbm { display: flex !important; flex-direction: column; flex: 1; font-size: 0.85rem; }
 .fbm > div, .fbm-panels > div, .fbm-panel > div:not(.fbr-grid) { min-height: 0; }
 .fbm-panels { flex: 1; display: block !important; }
@@ -67,15 +44,33 @@
 .fbm-arrow { color: #9A36B2; margin: 0 0.3rem; }
 .fbm-list { margin: 0 0 0.6rem 0; padding-left: 1.1rem; color: #495057; line-height: 1.45; }
 
-/* ---------- Keep every step starting at the same height ----------
-   The dashboard lets every block grow to fill space, so the heading grew when a step
-   had less text. Fixed-size heading, counter, navigation and slider; only the step area grows. */
+/* Keep every step starting at the same height:
+   fixed-size heading, counter, navigation and slider; only the step area grows. */
 .fbr-counter, .fbr-title, .fbr-nav, .fbm-slider { flex: 0 0 auto !important; }
 .fbr-step { justify-content: flex-start !important; }
 .fbm { flex: 1 1 auto !important; justify-content: flex-start !important; }
 .fbm-panels { flex: 1 1 auto !important; overflow-y: auto; }
 
-/* ---------- Example boxes ---------- */
+/* ---------- Method slider (all findings) ----------
+   Middle labels are placed under their stop by the script in project1.qmd. */
+.fbm-slider { display: block !important; margin-top: 0.5rem; }
+.fbm-slider input[type=range] { width: 100%; accent-color: #9A36B2; cursor: pointer; }
+.fbm-labels {
+  display: block !important; position: relative; height: 1.4em;
+  font-size: 0.8rem; color: #8A8A8A;
+}
+.fbm-labels span {
+  position: absolute; top: 0; box-sizing: border-box;
+  width: max-content; padding: 0 2px;
+  white-space: nowrap; word-break: keep-all; overflow-wrap: normal; hyphens: none;
+  text-align: center; line-height: 1.2; cursor: pointer;
+  transform: translateX(-50%);
+}
+.fbm-labels span:first-child { left: 0; transform: none; text-align: left; }
+.fbm-labels span:last-child  { left: 100%; transform: translateX(-100%); text-align: right; }
+.fbm-labels span.active { color: #9A36B2; font-weight: 700; }
+
+/* ---------- Example boxes (all findings) ---------- */
 .fbm-example {
   display: block !important; background: #FAF6FC; border-radius: 6px; padding: 0.6rem 0.75rem;
   margin: 0 0 0.6rem 0; color: #343A40; line-height: 1.5;
@@ -85,29 +80,18 @@
 
 /* Highlighted words in example boxes, with hover effect */
 .fbm-example mark {
-  background: #DFC9EA;
-  padding: 0 0.15rem;
-  border-radius: 3px;
-  cursor: default;
-  transition: background-color 0.2s ease, color 0.2s ease,
-              box-shadow 0.2s ease, transform 0.2s ease;
+  background: #DFC9EA; padding: 0 0.15rem; border-radius: 3px; cursor: default;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 .fbm-example mark:hover {
-  background-color: #9A36B2;
-  color: #ffffff;
-  box-shadow: 0 0 0 3px rgba(154, 54, 178, 0.25);
-  transform: translateY(-1px);
+  background-color: #9A36B2; color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(154, 54, 178, 0.25); transform: translateY(-1px);
 }
 
 /* Small label at the top of an example box */
 .fbm-label {
-  display: block;
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #9A36B2;
-  margin-bottom: 0.25rem;
+  display: block; font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.05em; color: #9A36B2; margin-bottom: 0.25rem;
 }
 
 /* Boxes that light up on hover */
@@ -121,78 +105,42 @@
   transform: translateY(-2px);
 }
 
-/* ---------- Distinctive words as ranked cards (Finding 2, Steps 5–6) ---------- */
+/* ---------- Finding 1: trait grid (2 x 2 with a cross) ---------- */
+.fbr-grid {
+  display: grid !important; grid-template-columns: auto 1fr 1fr;
+  max-width: 420px; margin: 0.25rem auto 1rem auto; font-size: 0.8rem;
+}
+.fbr-grid > div { display: block !important; min-height: 0; }
+.fbr-grid-head { text-align: center; font-weight: 600; color: #3F2A7A; padding-bottom: 0.3rem; }
+.fbr-grid-side { align-self: center; text-align: right; padding-right: 0.6rem; font-weight: 600; color: #3F2A7A; }
+.fbr-cell { text-align: center; line-height: 1.5; padding: 0.4rem 0.5rem; color: #495057; }
+.fbr-cell-tl { border-right: 1px solid #CED4DA; border-bottom: 1px solid #CED4DA; }
+.fbr-cell-tr { border-bottom: 1px solid #CED4DA; }
+.fbr-cell-bl { border-right: 1px solid #CED4DA; }
+
+/* ---------- Numbered result cards (Finding 2 Steps 5-6, Finding 3 Step 6) ---------- */
 .lo-head {
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #9A36B2;
-  margin: 0.75rem 0 0.4rem;
+  font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.05em; color: #9A36B2; margin: 0.75rem 0 0.4rem;
 }
-
-.lo-list {
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 0.5rem;
-  margin: 0 0 0.75rem;
-}
-
+.lo-list { display: flex !important; flex-direction: column !important; gap: 0.5rem; margin: 0 0 0.75rem; }
 .lo-item {
-  display: grid !important;
-  grid-template-columns: 1.6rem 1fr;
-  align-items: center;
-  gap: 0.75rem;
-  background: #FAF6FC;
-  border-radius: 6px;
-  padding: 0.35rem 0.75rem;
+  display: grid !important; grid-template-columns: 1.6rem 1fr; align-items: center; gap: 0.75rem;
+  background: #FAF6FC; border-radius: 6px; padding: 0.35rem 0.75rem;
 }
-
-/* Trait word only: one step smaller */
-.lo-item .lo-word {
-  font-size: 0.95em;
-}
-
 .lo-rank {
-  display: flex !important;
-  align-items: center;
-  justify-content: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 50%;
-  background: #9A36B2;
-  color: #fff;
-  font-size: 0.9rem;
-  font-weight: 700;
+  display: flex !important; align-items: center; justify-content: center;
+  width: 2rem; height: 2rem; border-radius: 50%;
+  background: #9A36B2; color: #fff; font-size: 0.9rem; font-weight: 700;
 }
+.lo-body { display: flex !important; flex-direction: column !important; gap: 0.15rem; text-align: left; }
+.lo-word { font-size: 1rem; font-weight: 700; color: #3F2A7A; }
+.lo-item .lo-word { font-size: 0.95em; }
+.lo-desc { font-size: 0.85rem; color: #495057; line-height: 1.4; }
+.lo-item .lo-ex { font-size: 0.78rem; color: #6C757D; line-height: 1.35; }
+.lo-ex mark { background: #DFC9EA; color: inherit; padding: 0 0.15rem; border-radius: 3px; }
 
-.lo-body {
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 0.15rem;
-  text-align: left;
-}
-
-.lo-word {
-  font-size: 1rem;
-  font-weight: 700;
-  color: #3F2A7A;
-}
-
-.lo-desc {
-  font-size: 0.85rem;
-  color: #495057;
-  line-height: 1.4;
-}
-
-.lo-ex mark {
-  background: #DFC9EA;
-  color: inherit;
-  padding: 0 0.15rem;
-  border-radius: 3px;
-}
-
-/* ---------- Data selection flow (Finding 3, Step 1) ---------- */
+/* ---------- Finding 3, Step 1: data selection flow ---------- */
 .fbm-flow {
   display: flex !important; flex-direction: column !important; align-items: center;
   margin: 0.5rem auto 0.75rem; max-width: 360px;
@@ -210,7 +158,7 @@
 .fbm-flow-main { background: #DFC9EA; color: #3F2A7A; }
 .fbm-flow-out .fbm-split-icon { color: #C94A4A; }
 
-/* ---------- Sentence split (Finding 3, Step 2) ---------- */
+/* ---------- Finding 3, Step 2: sentence split ---------- */
 .fbm-split {
   display: flex !important; flex-direction: column !important; align-items: center;
   gap: 0.4rem; max-width: 360px; margin: 0.4rem auto 0.6rem;
@@ -234,33 +182,13 @@
   text-transform: uppercase; letter-spacing: 0.04em; color: #C94A4A;
 }
 
-/* ---------- Kept / left out (Finding 3, Steps 1 and 2) ---------- */
+/* Kept (green) and left out (red), with their own hover colour */
 .fbm-kept    { background: #E9F6EE; color: #1E5E37; border-left-color: #2E9E5B; }
 .fbm-dropped { background: #FBEAEA; color: #8A2E2E; border-left-color: #C94A4A; }
+.fbm-kept.fbm-result:hover    { background-color: #DDF0E4; box-shadow: 0 4px 12px rgba(46, 158, 91, 0.25); }
+.fbm-dropped.fbm-result:hover { background-color: #F6DADA; box-shadow: 0 4px 12px rgba(201, 74, 74, 0.25); }
 
-/* ---------- Method slider (all findings) ----------
-   Middle labels are placed under their stop by the script in project1.qmd.
-   Each label gets an equal share of the width, so labels never overlap. */
-.fbm-slider { display: block !important; margin-top: 0.5rem; }
-.fbm-slider input[type=range] { width: 100%; accent-color: #9A36B2; cursor: pointer; }
-.fbm-labels {
-  --gap: calc((100% - 16px) / (var(--n) - 1));   /* distance between two stops */
-  display: block !important; position: relative; height: 2.5em;
-  font-size: 0.8rem; color: #8A8A8A;
-}
-.fbm-labels span {
-  position: absolute; top: 0; box-sizing: border-box;
-  width: max-content; padding: 0 2px;
-  white-space: nowrap; word-break: keep-all; overflow-wrap: normal; hyphens: none;
-  text-align: center; line-height: 1.2; cursor: pointer;
-  transform: translateX(-50%);
-}
-.fbm-labels span:first-child { left: 0; transform: none; text-align: left; }
-.fbm-labels span:last-child  { left: 100%; transform: translateX(-100%); text-align: right; }
-
-.fbm-labels span.active { color: #9A36B2; font-weight: 700; }
-
-/* ---------- Sentiment examples with scores (Finding 3, Step 3) ---------- */
+/* ---------- Finding 3, Step 3: sentiment examples with scores ---------- */
 .fbm-sent { display: flex !important; flex-direction: column !important; margin: 0.4rem 0 0.6rem; }
 .fbm-sent .fbm-example { margin: 0 0 0.3rem 0; }
 .fbm-scores {
@@ -272,27 +200,129 @@
   background: #F1F3F5; color: #6C757D;
 }
 .fbm-score-top { background: #9A36B2; color: #fff; font-weight: 600; }
-
 .fbm-score-pos { background: #2E9E5B; color: #fff; font-weight: 600; }
 .fbm-score-neg { background: #C94A4A; color: #fff; font-weight: 600; }
 
-/* Green and red boxes keep their own colour on hover */
-.fbm-kept.fbm-result:hover {
-  background-color: #DDF0E4;
-  box-shadow: 0 4px 12px rgba(46, 158, 91, 0.25);
+/* ---------- Finding 3, Step 5: rating scale ---------- */
+.fbm-scale {
+  display: grid !important; grid-template-columns: repeat(4, 1fr); gap: 0.4rem;
+  max-width: 460px; margin: 0.9rem auto 0.5rem;
 }
-.fbm-dropped.fbm-result:hover {
-  background-color: #F6DADA;
-  box-shadow: 0 4px 12px rgba(201, 74, 74, 0.25);
+.fbm-scale-step {
+  display: flex !important; flex-direction: column !important; align-items: center;
+  text-align: center; gap: 0.2rem; border-radius: 8px; padding: 0.55rem 0.4rem;
+}
+.fbm-scale-n     { font-size: 1.2rem; font-weight: 700; line-height: 1; }
+.fbm-scale-label { font-size: 0.75rem; line-height: 1.25; }
+.fbm-scale-share { font-size: 0.75rem; font-weight: 600; opacity: 0.8; margin-top: auto; }
+.fbm-scale-1 { background: #F3E8F7; color: #3F2A7A; }
+.fbm-scale-2 { background: #DFC9EA; color: #3F2A7A; }
+.fbm-scale-3 { background: #C08AD3; color: #fff; }
+.fbm-scale-4 { background: #9A36B2; color: #fff; }
+
+/* ---------- Finding 3, Step 6: women vs men ---------- */
+.fbm-compare {
+  display: flex !important; flex-direction: row !important; flex-wrap: wrap;
+  gap: 0.4rem; margin: 0.3rem 0 0.25rem;
+}
+.fbm-compare-chip {
+  font-size: 0.8rem; font-weight: 600; padding: 0.15rem 0.6rem; border-radius: 999px;
+  background: #F1F3F5; color: #495057;
+}
+.fbm-compare-high { background: #9A36B2; color: #fff; }
+
+/* Legend */
+.fbm-legend {
+  display: flex !important; flex-direction: row !important; gap: 0.9rem;
+  font-size: 0.75rem; color: #495057; margin: 0.45rem 0 0.2rem;
+}
+.fbm-legend span { display: inline-flex !important; align-items: center; gap: 0.35rem; }
+.fbm-swatch { display: inline-block; width: 0.9rem; height: 0.25rem; border-radius: 2px; }
+.fbm-swatch-w { background: #9A36B2; }
+.fbm-swatch-m { background: #868E96; }
+
+/* Line chart: sentiment of feedback by rating */
+.fbm-chart { display: block !important; max-width: 300px; margin: 0.25rem 0 0; }
+.fbm-chart .fbm-end { font-size: 10.5px; font-weight: 700; }
+.fbm-chart .fbm-end-w { fill: #9A36B2; }
+.fbm-chart .fbm-end-m { fill: #6C757D; }
+.fbm-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.fbm-chart text { font-family: inherit; }
+.fbm-chart .fbm-gridline { stroke: #E6E6EA; stroke-width: 1; }
+.fbm-chart .fbm-axisline { stroke: #ADB5BD; stroke-width: 1; }
+.fbm-chart .fbm-tick { font-size: 10px; fill: #8A8A8A; }
+.fbm-chart .fbm-axis-title { font-size: 10px; fill: #6C757D; }
+.fbm-chart .fbm-line-w { fill: none; stroke: #9A36B2; stroke-width: 2.5; }
+.fbm-chart .fbm-line-m { fill: none; stroke: #868E96; stroke-width: 2.5; }
+.fbm-chart .fbm-dot-w { fill: #9A36B2; }
+.fbm-chart .fbm-dot-m { fill: #868E96; }
+.fbm-chart .fbm-val { font-size: 10px; font-weight: 600; }
+.fbm-chart .fbm-val-w { fill: #9A36B2; }
+.fbm-chart .fbm-val-m { fill: #6C757D; }
+
+/* Hover values on the chart dots (Finding 3, Step 6) */
+.fbm-chart .fbm-pt { cursor: default; }
+.fbm-chart .fbm-hit { fill: transparent; }
+.fbm-chart .fbm-pt-val {
+  font-size: 10px; font-weight: 700; opacity: 0;
+  paint-order: stroke; stroke: #fff; stroke-width: 3px;
+  transition: opacity 0.15s ease;
+}
+.fbm-chart .fbm-pt:hover .fbm-pt-val { opacity: 1; }
+.fbm-chart .fbm-pt circle:not(.fbm-hit) { transition: r 0.15s ease; }
+.fbm-chart .fbm-pt:hover circle:not(.fbm-hit) { r: 5; }
+
+/* Key under the chart */
+.fbm-key {
+  display: flex !important; flex-direction: column !important; gap: 0.15rem;
+  font-size: 0.75rem; color: #6C757D; margin-top: 0.2rem;
+}
+.fbm-key span { display: inline-flex !important; align-items: center; gap: 0.45rem; }
+.fbm-key-dot {
+  display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+  background: #868E96; flex: 0 0 auto; margin: 0 4px;
+}
+.fbm-key-line {
+  display: inline-block; width: 15px; height: 2.5px; border-radius: 2px;
+  background: #868E96; flex: 0 0 auto;
 }
 
-/* ---------- Method tags (About this study card) ---------- */
-.study-tags > p {
-  display: flex !important; flex-direction: row !important; flex-wrap: wrap;
-  gap: 0.4rem; margin: 0.3rem 0 1rem;
+.fbm-chart .fbm-guide-w { stroke: #9A36B2; stroke-width: 1; stroke-dasharray: 3 3; opacity: 0.55; }
+.fbm-chart .fbm-guide-m { stroke: #868E96; stroke-width: 1; stroke-dasharray: 3 3; opacity: 0.7; }
+.fbm-chart .fbm-rise-w  { stroke: #9A36B2; stroke-width: 4; stroke-linecap: round; }
+.fbm-chart .fbm-rise-m  { stroke: #868E96; stroke-width: 4; stroke-linecap: round; }
+
+.fbm-key-rise {
+  display: inline-block; width: 4px; height: 12px; border-radius: 2px;
+  background: #868E96; flex: 0 0 auto; margin: 0 5px;
 }
-.study-tag {
-  display: inline-block; font-size: 0.8rem; line-height: 1.3;
-  padding: 0.2rem 0.65rem; border-radius: 999px;
-  background: #FAF6FC; color: #3F2A7A; border: 1px solid #DFC9EA;
+
+/* ---------- Finding 4: comparison grid ---------- */
+.fbm-time {
+  display: grid !important; grid-template-columns: auto repeat(3, 1fr);
+  gap: 0.4rem 0.45rem; align-items: center;
+  max-width: 420px; margin: 0.7rem 0 0.7rem;
 }
+.fbm-time > div { display: block !important; }
+.fbm-time-head { font-size: 0.75rem; font-weight: 600; color: #6C757D; text-align: center; }
+.fbm-time-row  { font-size: 0.8rem; font-weight: 700; color: #3F2A7A; padding-right: 0.5rem; }
+.fbm-time-cell {
+  text-align: center; font-size: 0.78rem; font-weight: 600;
+  border-radius: 999px; padding: 0.25rem 0.4rem;
+}
+.fbm-time-yes { background: #9A36B2; color: #fff; }
+.fbm-time-no  { background: #F1F3F5; color: #6C757D; }
+
+/* Label above a highlighted clause on hover (Finding 4, Step 3) */
+.fbm-example mark[data-type] { position: relative; }
+.fbm-example mark[data-type]:hover::after {
+  content: attr(data-type);
+  position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%);
+  background: #9A36B2; color: #fff; font-size: 0.7rem; font-weight: 600; font-style: normal;
+  padding: 0.15rem 0.5rem; border-radius: 4px; white-space: nowrap;
+  pointer-events: none; z-index: 10;
+}
+
+/* Taller result cards (Finding 4, Step 6) */
+.lo-tall { gap: 0.6rem; }
+.lo-tall .lo-item { padding: 0.9rem 1rem; min-height: 3.5rem; }
