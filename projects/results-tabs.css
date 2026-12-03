@@ -326,3 +326,15 @@
 /* Taller result cards (Finding 4, Step 6) */
 .lo-tall { gap: 0.6rem; }
 .lo-tall .lo-item { padding: 0.9rem 1rem; min-height: 3.5rem; }
+
+/* ---------- Managers and their feedback entries (Step 1) ---------- */
+.fbm-mgr {
+  display: grid !important; grid-template-columns: repeat(2, 1fr); gap: 0.6rem;
+  max-width: 340px; margin: 0.9rem auto 0.5rem;
+}
+.fbm-mgr-col { display: flex !important; flex-direction: column !important; }
+.fbm-mgr-icon { font-size: 1.3rem; line-height: 1; }
+.fbm-mgr-arrow {
+  display: block !important; text-align: center; color: #9A36B2;
+  font-size: 0.9rem; line-height: 1; margin: 0.3rem 0;
+}
