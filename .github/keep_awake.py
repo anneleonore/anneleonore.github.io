@@ -19,4 +19,5 @@ with sync_playwright() as p:
             page.wait_for_timeout(60_000)        # give it a minute to start
         else:
             print("AWAKE", url)
+            page.wait_for_timeout(30_000)
     browser.close()
