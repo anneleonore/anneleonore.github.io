@@ -331,10 +331,10 @@ Results
       <p class="fbm-step-title">Step 6 · Result</p>
       <p class="fbm-text">Compared to feedback to women, feedback to men is more positive on getting ahead (agency) and less positive on getting along (communion).</p>
       <div class="fbm-example fbm-result html-fill-item html-fill-container">
-        <strong>Net agency:</strong> higher for men (β = 0.13, 95% CI [0.11, 0.16])
+        <strong>Net agency:</strong> Higher for men 
       </div>
       <div class="fbm-example fbm-result html-fill-item html-fill-container">
-        <strong>Net communion:</strong> lower for men (β = −0.19, 95% CI [−0.21, −0.16])
+        <strong>Net communion:</strong> Lower for men
       </div>
       <p class="fbm-text">The differences are small, hold for gender-neutral mentions, and do not depend on the manager's gender.</p>
       <p class="fbm-note">"Positive" and "negative" refer to closeness to positive or negative traits, not to praise or criticism.</p>
@@ -489,19 +489,7 @@ Results
   <div class="fbm-panels html-fill-item html-fill-container">
 
     <div class="fbm-panel html-fill-item html-fill-container">
-      <p class="fbm-step-title">Step 1 · Prepare the feedback</p>
-      <p class="fbm-text">We use feedback on the employee's development and remove someentries.</p>
-      <div class="fbm-flow html-fill-item html-fill-container" style="margin-top: 1rem;">
-        <div class="fbm-flow-step fbm-result html-fill-item html-fill-container">≈ 59,000 feedback entries</div>
-        <div class="fbm-flow-step fbm-flow-out fbm-result html-fill-item html-fill-container"><span class="fbm-split-icon">✕</span> Non-English entries</div>
-        <div class="fbm-flow-step fbm-flow-out fbm-result html-fill-item html-fill-container"><span class="fbm-split-icon">✕</span> Gender unknown or non-binary</div>
-        <div class="fbm-flow-step fbm-flow-out fbm-result html-fill-item html-fill-container"><span class="fbm-split-icon">✕</span> No mention of the employee</div>
-        <div class="fbm-flow-step fbm-flow-main fbm-result html-fill-item html-fill-container">≈ 35,000 feedback entries</div>
-      </div>
-    </div>
-
-    <div class="fbm-panel html-fill-item html-fill-container">
-      <p class="fbm-step-title">Step 2 · Break into sentences</p>
+      <p class="fbm-step-title">Step 1 · Break into sentences</p>
       <p class="fbm-text">Each entry is split into sentences, and sentences with fewer than five words are left out.</p>
       <div class="fbm-split html-fill-item html-fill-container">
         <div class="fbm-split-entry fbm-result html-fill-item html-fill-container" style="text-align: left; background: #F8F9FA; color: #343A40; border: 1px solid #E6E6EA;">"She leads the team well. Her reports are always on time. See further above."</div>
@@ -515,7 +503,7 @@ Results
     </div>
 
     <div class="fbm-panel html-fill-item html-fill-container">
-      <p class="fbm-step-title">Step 3 · Measure the sentiment</p>
+      <p class="fbm-step-title">Step 2 · Measure the sentiment</p>
       <p class="fbm-text">A language model (<a href="https://huggingface.co/cardiffnlp/twitter-roberta-base-sentiment-latest" target="_blank"><strong>RoBERTa</strong></a>) reads each sentence and gives three scores: how likely it is to be positive, neutral or negative.</p>
       <div class="fbm-sent html-fill-item html-fill-container">
         <div class="fbm-example fbm-result html-fill-item html-fill-container">"She has grown a lot as a project lead this year."</div>
@@ -531,7 +519,7 @@ Results
     </div>
 
     <div class="fbm-panel html-fill-item html-fill-container">
-      <p class="fbm-step-title">Step 4 · One score per feedback entry</p>
+      <p class="fbm-step-title">Step 3 · One score per feedback entry</p>
       <p class="fbm-text">Each sentence gets one sentiment score: the positive score minus the negative score. Scores range from −1 (very negative) to +1 (very positive).</p>
       <div class="fbm-example html-fill-item html-fill-container">
         <span class="fbm-label">Positive example</span>
@@ -545,7 +533,7 @@ Results
     </div>
 
     <div class="fbm-panel html-fill-item html-fill-container">
-      <p class="fbm-step-title">Step 5 · Add the performance ratings</p>
+      <p class="fbm-step-title">Step 4 · Add the performance ratings</p>
       <p class="fbm-text">For ≈19,000 entries, there is also a numerical rating available. This is a standardised rating on a four-point scale:</p>
       <div class="fbm-scale html-fill-item html-fill-container">
         <div class="fbm-scale-step fbm-scale-1 fbm-result html-fill-item html-fill-container">
@@ -574,7 +562,7 @@ Results
     </div>
 
     <div class="fbm-panel html-fill-item html-fill-container">
-      <p class="fbm-step-title">Step 6 · Result</p>
+      <p class="fbm-step-title">Step 5 · Result</p>
       <div class="lo-list html-fill-item html-fill-container">
 
         <div class="lo-item fbm-result html-fill-item html-fill-container">
@@ -651,9 +639,9 @@ Results
   </div>
 
   <div class="fbm-slider html-fill-item html-fill-container">
-    <input type="range" min="1" max="6" step="1" value="1" aria-label="Method step">
+    <input type="range" min="1" max="5" step="1" value="1" aria-label="Method step">
     <div class="fbm-labels html-fill-item html-fill-container">
-      <span>Feedback</span><span>Sentences</span><span>Sentiment</span><span>Score</span><span>Ratings</span><span>Result</span>
+      <span>Sentences</span><span>Sentiment</span><span>Score</span><span>Ratings</span><span>Result</span>
     </div>
   </div>
 </div>
@@ -668,16 +656,30 @@ Results
     <div class="fbm-panel html-fill-item html-fill-container">
       <p class="fbm-step-title">Step 1 · Compare female and male managers</p>
       <p class="fbm-text">Here we look at the gender of the managers writing the feedback. We examined various aspects of their feedback; the next steps show a selection.</p>
-      <div class="fbm-scale html-fill-item html-fill-container" style="grid-template-columns: repeat(2, 1fr); max-width: 340px;">
-        <div class="fbm-scale-step fbm-scale-4 fbm-result html-fill-item html-fill-container">
-          <span class="fbm-scale-n">2,234</span>
-          <span class="fbm-scale-label">female managers</span>
-          <span class="fbm-scale-share">10,298 feedback entries</span>
+      <div class="fbm-mgr html-fill-item html-fill-container">
+        <div class="fbm-mgr-col html-fill-item html-fill-container">
+          <div class="fbm-scale-step fbm-scale-4 fbm-result html-fill-item html-fill-container">
+            <i class="bi bi-gender-female fbm-mgr-icon" aria-hidden="true"></i>
+            <span class="fbm-scale-n">2,234</span>
+            <span class="fbm-scale-label">female managers</span>
+          </div>
+          <span class="fbm-mgr-arrow">↓</span>
+          <div class="fbm-scale-step fbm-scale-2 fbm-result html-fill-item html-fill-container">
+            <span class="fbm-scale-n">10,298</span>
+            <span class="fbm-scale-label">feedback entries</span>
+          </div>
         </div>
-        <div class="fbm-scale-step fbm-scale-2 fbm-result html-fill-item html-fill-container">
-          <span class="fbm-scale-n">4,405</span>
-          <span class="fbm-scale-label">male managers</span>
-          <span class="fbm-scale-share">24,981 feedback entries</span>
+        <div class="fbm-mgr-col html-fill-item html-fill-container">
+          <div class="fbm-scale-step fbm-scale-4 fbm-result html-fill-item html-fill-container">
+            <i class="bi bi-gender-male fbm-mgr-icon" aria-hidden="true"></i>
+            <span class="fbm-scale-n">4,405</span>
+            <span class="fbm-scale-label">male managers</span>
+          </div>
+          <span class="fbm-mgr-arrow">↓</span>
+          <div class="fbm-scale-step fbm-scale-2 fbm-result html-fill-item html-fill-container">
+            <span class="fbm-scale-n">24,981</span>
+            <span class="fbm-scale-label">feedback entries</span>
+          </div>
         </div>
       </div>
     </div>
